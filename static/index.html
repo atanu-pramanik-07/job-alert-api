@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobIntel — Verified Discovery, Scam Shield, Resume Fit &amp; Referrals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="mesh-grid"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-dock">
+      <a href="/" class="brand" aria-label="JobIntel Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="brand-word">Job<strong>Intel</strong></span>
+      </a>
+
+      <nav class="tab-nav" role="tablist" aria-label="Workspace navigation">
+        <div class="tab-slider" aria-hidden="true"></div>
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Discover</span><kbd class="nav-kbd">1</kbd>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="verify">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Scam Audit</span><kbd class="nav-kbd">2</kbd>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="eligibility">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          <span>Resume Fit</span><kbd class="nav-kbd">3</kbd>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="referrals">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Referrals</span><kbd class="nav-kbd">4</kbd>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="dock-btn" id="openSavedBtn" title="Saved shortlist">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved</span><span class="badge-count" id="savedCountBadge">0</span>
+        </button>
+        <div class="health-chip" id="healthPill" title="Backend &amp; Gemini status">
+          <span class="h-dot"></span><span id="healthText">Connecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Hero + Live LangGraph Pipeline Monitor -->
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>All-Company Search &middot; Scam Shield &middot; Alumni &amp; HR Referrals</span></div>
+        <h1 class="hero-title">Search every company.<br /><span class="grad-ink">Verify &amp; get referred.</span></h1>
+        <p class="hero-sub">Filter by experience level, role type, and portal with live autocomplete—audit suspicious links, benchmark your resume, and find alumni, employees, HR recruiters, and tech leaders for referrals and cold emails.</p>
+      </div>
+
+      <aside class="pipeline-card" aria-label="Live LangGraph Pipeline Status">
+        <div class="pipe-head">
+          <span class="pipe-kicker">AGENT PIPELINE</span>
+          <span class="pipe-clock" id="pipelineTimer">Ready</span>
+        </div>
+        <div class="pipe-nodes">
+          <div class="pipe-step" data-step="0">
+            <span class="pipe-orb"></span>
+            <div class="pipe-meta"><strong id="pipeTitle0">Multi-Source Fetch</strong><span id="pipeSub0">Portals, startups &amp; direct ATS APIs</span></div>
+          </div>
+          <div class="pipe-rail"></div>
+          <div class="pipe-step" data-step="1">
+            <span class="pipe-orb"></span>
+            <div class="pipe-meta"><strong id="pipeTitle1">SSRF &amp; Scam Shield</strong><span id="pipeSub1">Redirects, expiry &amp; fraud filters</span></div>
+          </div>
+          <div class="pipe-rail"></div>
+          <div class="pipe-step" data-step="2">
+            <span class="pipe-orb"></span>
+            <div class="pipe-meta"><strong id="pipeTitle2">Gemini Model</strong><span id="pipeSub2">Structured trust, fit &amp; outreach synthesis</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== PANEL 1: DISCOVER JOBS ==================== -->
+    <section class="panel active" id="panel-search" role="tabpanel">
+      <form id="searchForm" class="glass-shell" novalidate autocomplete="off">
+        <div class="cmd-bar">
+          <!-- Multi-Role Autocomplete & Tag Picker -->
+          <div class="cmd-cell cmd-role-cell">
+            <label class="cmd-lbl" for="searchRole"><span>Desired Role(s)</span><span class="kbd-tip" id="roleCountHint">Multi-select &middot; Enter/Click to add</span></label>
+            <div class="ac-wrap">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <div class="role-chip-area" id="roleChipArea">
+                <div class="role-chips" id="roleChips"></div>
+                <div class="ghost-box">
+                  <span class="ghost" id="roleGhost" aria-hidden="true"></span>
+                  <input type="text" id="searchRole" placeholder="Add 1–6 roles (e.g. Data Scientist, AI ML Engineer)..." autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+              <button type="button" class="x-btn hidden" id="clearRoleBtn" aria-label="Clear all roles">&times;</button>
+              <div class="ac-menu hidden" id="roleAcMenu" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="v-sep" aria-hidden="true"></div>
+
+          <!-- Company Autocomplete + Any Company Toggle -->
+          <div class="cmd-cell">
+            <div class="cmd-lbl">
+              <label for="searchCompany">Company</label>
+              <button type="button" class="any-badge active" id="anyCompanyToggle" title="Toggle Any Company vs Specific Company">
+                <span class="any-dot"></span><span id="anyCompanyLabel">Any Company</span>
+              </button>
+            </div>
+            <div class="ac-wrap">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+              <div class="ghost-box">
+                <span class="ghost" id="companyGhost" aria-hidden="true"></span>
+                <input type="text" id="searchCompany" placeholder="All startups &amp; MNCs (or type)" autocomplete="off" spellcheck="false" />
+              </div>
+              <button type="button" class="x-btn hidden" id="clearCompanyBtn" aria-label="Reset company">&times;</button>
+              <div class="ac-menu hidden" id="companyAcMenu" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="v-sep" aria-hidden="true"></div>
+
+          <!-- Location Autocomplete -->
+          <div class="cmd-cell">
+            <label class="cmd-lbl" for="searchLocation">Location</label>
+            <div class="ac-wrap">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="ghost-box">
+                <span class="ghost" id="locationGhost" aria-hidden="true"></span>
+                <input type="text" id="searchLocation" value="India" placeholder="City, BLR, Remote..." autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="ac-menu hidden" id="locationAcMenu" role="listbox"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="cmd-submit" id="searchSubmitBtn">
+            <span>Search</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Experience Level, Looking For, Where Posted -->
+        <div class="filter-matrix">
+          <div class="matrix-row">
+            <span class="matrix-label">Experience</span>
+            <div class="pill-strip" id="levelPills" role="radiogroup" aria-label="Experience level">
+              <button type="button" class="f-pill active" data-level="any">Any Experience</button>
+              <button type="button" class="f-pill" data-level="intern">Internship</button>
+              <button type="button" class="f-pill" data-level="fresher">Fresher (0-1 yr)</button>
+              <button type="button" class="f-pill" data-level="1-3">1-3 years</button>
+              <button type="button" class="f-pill" data-level="3-6">3-6 years</button>
+              <button type="button" class="f-pill" data-level="6+">6+ years</button>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <span class="matrix-label">Looking For</span>
+            <div class="pill-strip" id="jobTypePills" role="radiogroup" aria-label="Job type">
+              <button type="button" class="f-pill active" data-jtype="any">Any Type</button>
+              <button type="button" class="f-pill" data-jtype="fulltime">Full-Time</button>
+              <button type="button" class="f-pill" data-jtype="internship">Internship</button>
+              <button type="button" class="f-pill" data-jtype="contract">Contract</button>
+              <button type="button" class="f-pill" data-jtype="parttime">Part-Time</button>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <span class="matrix-label">Where Posted</span>
+            <div class="pill-strip" id="sourcePills" aria-label="Job platforms">
+              <button type="button" class="f-pill active" data-src="all">All Portals</button>
+              <button type="button" class="f-pill" data-src="official_careers">Official Careers &amp; ATS</button>
+              <button type="button" class="f-pill" data-src="linkedin">LinkedIn</button>
+              <button type="button" class="f-pill" data-src="indeed">Indeed</button>
+              <button type="button" class="f-pill" data-src="naukri">Naukri</button>
+              <button type="button" class="f-pill" data-src="glassdoor">Glassdoor</button>
+              <button type="button" class="f-pill" data-src="internshala">Internshala</button>
+              <button type="button" class="f-pill" data-src="foundit">Foundit</button>
+              <button type="button" class="f-pill" data-src="unstop">Unstop</button>
+              <button type="button" class="f-pill" data-src="acciojob">AccioJob</button>
+              <button type="button" class="f-pill" data-src="ycombinator">Y Combinator</button>
+              <button type="button" class="f-pill" data-src="cutshort">Cutshort</button>
+              <button type="button" class="f-pill" data-src="wellfound">Wellfound</button>
+              <button type="button" class="f-pill" data-src="startups">Startup Feeds</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subbar">
+          <div class="select-cluster">
+            <select id="searchCountry" aria-label="Country board">
+              <option value="India" selected>India Board</option>
+              <option value="USA">USA Board</option>
+              <option value="UK">UK Board</option>
+              <option value="Canada">Canada</option>
+              <option value="Germany">Germany</option>
+              <option value="Singapore">Singapore</option>
+              <option value="Australia">Australia</option>
+            </select>
+            <select id="searchHours" aria-label="Posted within">
+              <option value="3">Last 3 hours (Early)</option>
+              <option value="6">Last 6 hours (Early)</option>
+              <option value="12">Last 12 hours</option>
+              <option value="24">Last 24 hours</option>
+              <option value="72">Last 3 days</option>
+              <option value="168" selected>Last 7 days</option>
+              <option value="336">Last 14 days</option>
+              <option value="720">Last 30 days</option>
+            </select>
+            <select id="searchMax" aria-label="Max results">
+              <option value="10">10 verified jobs</option>
+              <option value="20" selected>20 verified jobs</option>
+              <option value="35">35 verified jobs</option>
+              <option value="50">50 verified jobs</option>
+            </select>
+            <input
+              type="text"
+              id="searchCollege"
+              class="college-inline"
+              placeholder="Your College (optional — alumni referrals)"
+              aria-label="College name for alumni referrals"
+            />
+          </div>
+          <div class="toggle-cluster">
+            <label class="sw"><input type="checkbox" id="searchRemote" /><span class="sw-track"></span><span>Remote only</span></label>
+            <label class="sw" title="Runs Gemini Model scam check on unfamiliar domains"><input type="checkbox" id="searchDeepFilter" /><span class="sw-track"></span><span>Deep AI Shield</span></label>
+          </div>
+        </div>
+      </form>
+
+      <div id="searchStatus" class="status-bar hidden"></div>
+      <div id="searchResultsArea" class="results-wrap">
+        <div class="bento-3">
+          <article class="spot-card bento-tile">
+            <span class="tile-ico ico-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <h3>All Portals + Startup ATS</h3>
+            <p>Select multiple target roles and query LinkedIn, Indeed, Naukri, Glassdoor, Internshala, Foundit, Unstop, AccioJob, Y Combinator, Cutshort, Wellfound, and Official Company Career ATS portals together with strict role-accuracy verification.</p>
+          </article>
+          <article class="spot-card bento-tile">
+            <span class="tile-ico ico-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <h3>Built-In Alumni &amp; HR Referrals</h3>
+            <p>Enter your college once to unlock Alumni links, live LinkedIn Referral Posts, Employees, HR/Tech Recruiters, and Tech Leaders right on every job card.</p>
+          </article>
+          <article class="spot-card bento-tile">
+            <span class="tile-ico ico-indigo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <h3>Unblockable Audits &amp; Fit</h3>
+            <p>Whenever a portal blocks scraping on Scam Audit or Resume Fit, paste the JD text or upload a PDF, DOCX, DOC, or TXT copy in one click.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: SCAM AUDIT ==================== -->
+    <section class="panel" id="panel-verify" role="tabpanel">
+      <div class="glass-shell pad-lg">
+        <div class="sec-head">
+          <div>
+            <h2>Job Link Authenticity &amp; Scam Audit</h2>
+            <p>Verify by URL, or switch to Paste Text / Upload File (PDF, DOCX, DOC, TXT) whenever a portal blocks automated scraping.</p>
+          </div>
+          <div class="seg-tabs" id="verifyModeTabs" role="group">
+            <button type="button" class="seg-opt active" data-vmode="url">Job Link</button>
+            <button type="button" class="seg-opt" data-vmode="text">Paste Text</button>
+            <button type="button" class="seg-opt" data-vmode="file">Upload File</button>
+          </div>
+        </div>
+
+        <form id="verifyForm" novalidate autocomplete="off">
+          <div class="two-col">
+            <div class="f-box">
+              <label for="verifyUrl">Job Posting URL <span class="opt-tag" id="verifyUrlOpt">Required in Link mode</span></label>
+              <div class="in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input type="url" id="verifyUrl" placeholder="https://boards.greenhouse.io/company/jobs/..." />
+              </div>
+            </div>
+
+            <div class="f-box">
+              <label for="verifyCompany">Claimed Company <span class="opt-tag">Optional</span></label>
+              <div class="ac-wrap in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <div class="ghost-box">
+                  <span class="ghost" id="verifyCompanyGhost" aria-hidden="true"></span>
+                  <input type="text" id="verifyCompany" placeholder="e.g. Stripe, Swiggy, Amazon" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="ac-menu hidden" id="verifyCompanyAcMenu" role="listbox"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="verifyTextPane" class="fallback-pane hidden">
+            <label for="verifyJobText">Paste Job Post Content</label>
+            <textarea id="verifyJobText" rows="6" placeholder="Paste the full job post, recruiter message, salary claims, or contact details..."></textarea>
+          </div>
+
+          <div id="verifyFilePane" class="fallback-pane hidden">
+            <label>Upload Job Post Document (PDF, DOCX, DOC, TXT)</label>
+            <div class="dropzone" id="verifyJdDropzone" tabindex="0" role="button">
+              <input type="file" id="verifyJdFile" accept=".pdf,.docx,.doc,.txt,.md" hidden />
+              <div class="dz-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+              <div class="dz-copy" id="verifyJdCopy"><strong>Drop job post file here</strong> or <span class="accent-lnk">browse files</span><small>Supports PDF, DOCX, DOC, or TXT up to 5 MB</small></div>
+              <div class="file-chip hidden" id="verifyJdPill"><span id="verifyJdName"></span><button type="button" class="chip-x" id="clearVerifyJdBtn" aria-label="Remove">&times;</button></div>
+            </div>
+          </div>
+
+          <div class="foot-row">
+            <span class="foot-hint">Keep the URL filled alongside pasted text/file to audit both domain telemetry and full content.</span>
+            <button type="submit" class="btn btn-primary" id="verifySubmitBtn">
+              <span>Run Authenticity Audit</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="verifyStatus" class="status-bar hidden"></div>
+      <div id="verifyResultsArea" class="results-wrap"></div>
+    </section>
+
+    <!-- ==================== PANEL 3: RESUME ELIGIBILITY ==================== -->
+    <section class="panel" id="panel-eligibility" role="tabpanel">
+      <div class="glass-shell pad-lg">
+        <div class="sec-head">
+          <div>
+            <h2>Resume vs. Job Eligibility Engine</h2>
+            <p>Provide the job via URL, pasted text, or uploaded PDF/DOCX/DOC/TXT, then attach your resume for a sharp gap breakdown.</p>
+          </div>
+          <div class="seg-tabs" id="eligJdModeTabs" role="group">
+            <button type="button" class="seg-opt active" data-jmode="url">Job Link</button>
+            <button type="button" class="seg-opt" data-jmode="text">Paste JD</button>
+            <button type="button" class="seg-opt" data-jmode="file">Upload JD</button>
+          </div>
+        </div>
+
+        <form id="eligibilityForm" novalidate>
+          <div class="f-box">
+            <label for="eligUrl">Job Posting URL <span class="opt-tag" id="eligUrlOpt">Required in Link mode</span></label>
+            <div class="in-frame">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="url" id="eligUrl" placeholder="https://jobs.lever.co/company/..." />
+            </div>
+          </div>
+
+          <div id="eligJdTextPane" class="fallback-pane hidden">
+            <label for="eligJobText">Paste Job Description Text</label>
+            <textarea id="eligJobText" rows="6" placeholder="Paste the job title, required skills, responsibilities, and experience criteria..."></textarea>
+          </div>
+
+          <div id="eligJdFilePane" class="fallback-pane hidden">
+            <label>Upload Job Description File (PDF, DOCX, DOC, TXT)</label>
+            <div class="dropzone" id="eligJdDropzone" tabindex="0" role="button">
+              <input type="file" id="eligJdFile" accept=".pdf,.docx,.doc,.txt,.md" hidden />
+              <div class="dz-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+              <div class="dz-copy" id="eligJdCopy"><strong>Drop job description here</strong> or <span class="accent-lnk">browse files</span><small>Supports PDF, DOCX, DOC, or TXT up to 5 MB</small></div>
+              <div class="file-chip hidden" id="eligJdPill"><span id="eligJdName"></span><button type="button" class="chip-x" id="clearEligJdBtn" aria-label="Remove">&times;</button></div>
+            </div>
+          </div>
+
+          <div class="f-box" style="margin-top: 20px;">
+            <div class="row-between">
+              <label>Your Resume</label>
+              <div class="seg-tabs" role="group">
+                <button type="button" class="seg-opt active" data-rmode="file">Upload File</button>
+                <button type="button" class="seg-opt" data-rmode="text">Paste Text</button>
+              </div>
+            </div>
+
+            <div id="resumeFilePane">
+              <div class="dropzone" id="resumeDropzone" tabindex="0" role="button">
+                <input type="file" id="resumeFile" accept=".pdf,.docx,.doc,.txt,.md" hidden />
+                <div class="dz-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+                <div class="dz-copy" id="resumeCopy"><strong>Drop your resume here</strong> or <span class="accent-lnk">browse files</span><small>Supports PDF, DOCX, DOC, or TXT up to 5 MB</small></div>
+                <div class="file-chip hidden" id="resumePill"><span id="resumeName"></span><button type="button" class="chip-x" id="clearResumeBtn" aria-label="Remove">&times;</button></div>
+              </div>
+            </div>
+
+            <div id="resumeTextPane" class="hidden">
+              <textarea id="resumeText" rows="6" placeholder="Paste your resume text (skills, projects, internships, education)..."></textarea>
+            </div>
+          </div>
+
+          <div class="foot-row">
+            <span class="foot-hint">If a link blocks scraping, a one-click fallback opens right below while keeping your resume attached.</span>
+            <button type="submit" class="btn btn-primary" id="eligSubmitBtn">
+              <span>Evaluate Eligibility</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="eligStatus" class="status-bar hidden"></div>
+      <div id="eligFallbackBanner" class="fallback-alert hidden"></div>
+      <div id="eligResultsArea" class="results-wrap"></div>
+    </section>
+
+    <!-- ==================== PANEL 4: REFERRALS & COLD OUTREACH ==================== -->
+    <section class="panel" id="panel-referrals" role="tabpanel">
+      <div class="glass-shell pad-lg">
+        <div class="sec-head">
+          <div>
+            <h2>Referrals, Alumni &amp; Cold-Outreach Finder</h2>
+            <p>Find college alumni, role-matched employees for referrals, HR / Talent &amp; Tech Recruiters, Tech Leaders for cold emails, live LinkedIn referral posts, and AI-drafted outreach.</p>
+          </div>
+          <span class="badge b-blue-pill">LinkedIn Profiles + AI Templates</span>
+        </div>
+
+        <form id="referralForm" novalidate autocomplete="off">
+          <div class="two-col">
+            <div class="f-box">
+              <label for="refCompany">Target Company <span class="opt-tag">Required</span></label>
+              <div class="ac-wrap in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                <div class="ghost-box">
+                  <span class="ghost" id="refCompanyGhost" aria-hidden="true"></span>
+                  <input type="text" id="refCompany" placeholder="e.g. Stripe, Swiggy, Amazon, Razorpay" required autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="ac-menu hidden" id="refCompanyAcMenu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="f-box">
+              <label for="refCollege">Your College / University <span class="opt-tag">Optional — finds Alumni</span></label>
+              <div class="in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <input type="text" id="refCollege" placeholder="e.g. Jadavpur University, NIT, IIT..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top: 14px;">
+            <div class="f-box">
+              <label for="refRole">Target Role <span class="opt-tag">Optional</span></label>
+              <div class="ac-wrap in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <div class="ghost-box">
+                  <span class="ghost" id="refRoleGhost" aria-hidden="true"></span>
+                  <input type="text" id="refRole" placeholder="e.g. AI ML Engineer, Software Engineer" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="ac-menu hidden" id="refRoleAcMenu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="f-box">
+              <label for="refLocation">Location <span class="opt-tag">Optional</span></label>
+              <div class="ac-wrap in-frame">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="ghost-box">
+                  <span class="ghost" id="refLocationGhost" aria-hidden="true"></span>
+                  <input type="text" id="refLocation" value="India" placeholder="India, Bengaluru, Remote" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="ac-menu hidden" id="refLocationAcMenu" role="listbox"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-box" style="margin-top: 14px;">
+            <label for="refJobUrl">Job Post Link <span class="opt-tag">Optional — embedded into AI referral DM &amp; cold email</span></label>
+            <div class="in-frame">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="url" id="refJobUrl" placeholder="https://boards.greenhouse.io/company/jobs/..." />
+            </div>
+          </div>
+
+          <div class="foot-row">
+            <div class="toggle-cluster">
+              <select id="refMaxPerCat" class="s-sel" aria-label="Profiles per category">
+                <option value="4">4 profiles / group</option>
+                <option value="6" selected>6 profiles / group</option>
+                <option value="10">10 profiles / group</option>
+              </select>
+              <label class="sw">
+                <input type="checkbox" id="refGenTemplates" checked />
+                <span class="sw-track"></span>
+                <span>Draft AI Referral DM &amp; Cold Emails</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="refSubmitBtn">
+              <span>Find Profiles &amp; Referral Posts</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="refStatus" class="status-bar hidden"></div>
+      <div id="refResultsArea" class="results-wrap"></div>
+    </section>
+  </main>
+
+  <div class="backdrop hidden" id="savedBackdrop"></div>
+  <aside class="drawer" id="savedDrawer" aria-label="Saved Jobs">
+    <div class="drawer-head">
+      <div><h3>Saved Shortlist</h3><p>Verified openings bookmarked in this browser</p></div>
+      <button type="button" class="x-btn" id="closeSavedBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="savedListBody"></div>
+  </aside>
+
+  <div class="toasts" id="toastStack" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
